@@ -80,6 +80,6 @@
     <string name="versions_download_apk">Scarica APK aggiornato</string>
     <string name="versions_open_releases">Apri GitHub Releases</string>
     <string name="versions_history_title">Storico versioni numeriche</string>
-    <string name="versions_upgrade_info_title">Aggiornamento diretto senza disinstallare</string>
-    <string name="versions_upgrade_info_body">Le nuove build compilate su GitHub mantengono lo stesso ID pacchetto e una firma coerente, con codice versione incrementale: installando il nuovo APK sovrascrivi l\'app preservando le impostazioni.</string>
+    <string name="versions_upgrade_info_title">Aggiornamento diretto e Play Protect</string>
+    <string name="versions_upgrade_info_body">Le build usano ora sempre la stessa chiave fissa, così ogni nuovo APK sovrascrive il precedente senza disinstallare. Per evitare i continui avvisi di Play Protect, imposta una sola volta KEYSTORE_BASE64, STORE_PASSWORD e KEY_PASSWORD nei GitHub Secrets per compilare APK Release non debuggabili con certificato personale fisso.</string>
 </resources>

@@ -52,6 +52,13 @@ data class VersionEntry(
 object LocalVersionHistory {
     val entries: List<VersionEntry> = listOf(
         VersionEntry(
+            versionName = "1.0.2",
+            buildLabel = "Build #3",
+            dateLabel = "Fix aggiornamenti APK",
+            notes = "Risolto il conflitto di firma nelle build GitHub Actions usando sempre una chiave fissa coerente (con supporto Release firmato per ridurre gli avvisi di Play Protect) e visualizzazione dell'impronta SHA-256 in app.",
+            isRemote = false
+        ),
+        VersionEntry(
             versionName = "1.0.1",
             buildLabel = "Build #2",
             dateLabel = "Aggiornamento lettura",

@@ -1,7 +1,11 @@
 package com.example.ui
 
+import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
+import android.os.Build
+import java.security.MessageDigest
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
@@ -177,8 +181,15 @@ fun VersionsScreen(
                                     )
                                 }
                             }
+                            val buildTypeLabel = if (BuildConfig.DEBUG) "Debug" else "Release"
+                            val signingFingerprint = remember(context) { readAppSigningSha256(context) }
                             Text(
-                                text = "ID pacchetto: ${BuildConfig.APPLICATION_ID}",
+                                text = "ID pacchetto: ${BuildConfig.APPLICATION_ID} · $buildTypeLabel",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                            Text(
+                                text = "Firma SHA-256: $signingFingerprint",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -413,4 +424,28 @@ fun VersionsScreen(
             }
         }
     }
+}
+
+private fun readAppSigningSha256(context: Context): String {
+    return runCatching {
+        val pm = context.packageManager
+        val certBytes = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            val info = pm.getPackageInfo(context.packageName, PackageManager.GET_SIGNING_CERTIFICATES)
+            val signingInfo = info.signingInfo
+            val signatures = if (signingInfo?.hasMultipleSigners() == true) {
+                signingInfo.apkContentsSigners
+            } else {
+                signingInfo?.signingCertificateHistory
+            }
+            signatures?.firstOrNull()?.toByteArray()
+        } else {
+            @Suppress("DEPRECATION")
+            val info = pm.getPackageInfo(context.packageName, PackageManager.GET_SIGNATURES)
+            @Suppress("DEPRECATION")
+            info.signatures?.firstOrNull()?.toByteArray()
+        } ?: return@runCatching "Non disponibile"
+
+        val digest = MessageDigest.getInstance("SHA-256").digest(certBytes)
+        digest.take(8).joinToString(":") { "%02X".format(it) } + "…"
+    }.getOrDefault("Non disponibile")
 }
