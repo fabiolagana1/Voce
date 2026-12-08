@@ -2,7 +2,7 @@
 
 # Voce
 
-**Minimal dark Android Text-to-Speech reader & on-device WhatsApp voice note transcriber.**
+**Fast, modern, no-nonsense dark Android Text-to-Speech reader & on-device WhatsApp voice note transcriber.**
 
 [![Latest Release](https://img.shields.io/github/v/release/fabiolagana1/Voce?style=flat-square&color=blue)](https://github.com/fabiolagana1/Voce/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/fabiolagana1/Voce/total?style=flat-square&color=brightgreen)](https://github.com/fabiolagana1/Voce/releases)
@@ -16,16 +16,34 @@
 
 ---
 
-## Why Voce?
+## Screenshots
 
-Voce is a **100% free, open-source, privacy-first** Android app built with Kotlin and Jetpack Compose. No accounts, no ads, no subscriptions, and no cloud servers required.
+<p align="center">
+  <img src="docs/screenshots/reader_dark.jpg" width="280" alt="Voce Dark TTS Reader" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="docs/screenshots/whatsapp_stt.jpg" width="280" alt="Voce On-Device Voice Note Transcriber" />
+</p>
 
-- **Minimal Dark Reader**: Distraction-free dark UI designed for comfortable long-form listening with vertical swipe navigation across text segments.
-- **Background Playback**: Listen to articles, notes, or copied text with the screen off via a dedicated Android foreground playback service.
-- **Share from Any App**: Select text or share directly from your browser, notes, or messaging apps straight into Voce.
-- **WhatsApp Voice Note Transcription (100% On-Device)**: Forward or share `.opus`, `.ogg`, or `.m4a` voice notes from WhatsApp to transcribe them locally using Android's `MediaExtractor` + `MediaCodec` + `SpeechRecognizer` (`EXTRA_AUDIO_SOURCE` on Android 13+) — **zero cloud APIs, zero data sent to third-party servers**.
+---
+
+## Why I Built Voce
+
+Most open-source Android Text-to-Speech apps online are either **outdated, abandoned, cluttered, or locked behind subscriptions and cloud APIs**. There are very few modern alternatives if you just want something that works immediately.
+
+**Voce** was built to be **fast, modern, practical, and completely no-nonsense**:
+- Open it, paste or share any text, and listen immediately in a clean dark UI.
+- Receive a long WhatsApp voice note you can't listen to? Share it to Voce and read the transcript in seconds — **100% on-device, zero cloud servers, zero cost**.
+
+---
+
+## Key Features
+
+- **Minimal Dark Reader**: Distraction-free Material 3 dark UI with vertical swipe navigation across paragraphs and crisp typography (`Lora` & `Plus Jakarta Sans`).
+- **Background Playback**: Keep listening with the screen off via a dedicated Android foreground playback service and notification controls.
+- **Share from Any App**: Share text directly from your browser, notes, or messaging apps straight into Voce.
+- **On-Device WhatsApp Voice Note Transcription**: Forward or share `.opus`, `.ogg`, or `.m4a` voice notes to transcribe them locally using Android's `MediaExtractor` + `MediaCodec` + `SpeechRecognizer` (`EXTRA_AUDIO_SOURCE` on Android 13+) — **no cloud APIs, no data leaves your device**.
 - **Open Neural Italian Voices**: Built-in catalog and downloader for open-source **Piper VITS ONNX** neural voices (*Paola* & *Riccardo*, MIT/CC0) hosted on Hugging Face, compatible with open Android TTS engines (e.g., SherpaTTS / Piper).
-- **In-App GitHub Auto-Updater**: Check and install new releases directly from GitHub Releases without needing the Play Store.
+- **In-App GitHub Auto-Updater**: Check and install new APK releases directly from GitHub without needing the Play Store.
 
 ---
 
@@ -60,11 +78,10 @@ Requirements:
 
 ## Roadmap
 
-- [ ] Add screenshots & demo GIF to README
 - [ ] Submit to **IzzyOnDroid** / **F-Droid**
 - [ ] Support additional open Piper VITS languages (EN, ES, FR, DE)
 - [ ] Playback speed presets & sleep timer
-- [ ] Export/share transcriptions with one tap
+- [ ] One-tap export/share for transcriptions
 
 Have an idea? [Open a Feature Request](https://github.com/fabiolagana1/Voce/issues/new?template=feature_request.md)!
 
@@ -78,11 +95,12 @@ Contributions, bug reports, and feature suggestions are very welcome! Please rea
 
 ## 🇮🇹 Italiano
 
-**Voce** è un lettore Text-to-Speech (TTS) Android **gratuito, open-source, scuro e minimale**, progettato per leggere testi lunghi senza distrazioni e trascrivere i vocali di WhatsApp **senza cloud e senza costi**.
+### Perché nasce Voce
+Online ci sono pochissime alternative open-source per il Text-to-Speech su Android: quasi solo **progetti vecchi, abbandonati o pieni di fronzoli**. **Voce** nasce per essere esattamente l'opposto: **veloce, moderno, pratico e senza fronzoli**, 100% gratuito e senza dipendenze cloud.
 
 ### Funzionalità principali
 - **Interfaccia scura e minimale** con navigazione a **swipe verticale** tra i paragrafi.
-- **Riproduzione in background** con controllo da notifica.
+- **Riproduzione in background** con controlli da notifica.
 - **Ricezione testi condivisi** da qualsiasi app (browser, note, chat).
 - **Trascrizione vocali WhatsApp in locale**: condividi un vocale (`.opus`, `.ogg`, `.m4a`) con Voce per trascriverlo direttamente sul dispositivo senza API cloud.
 - **Voci italiane neurali open-source**: download integrato dei modelli **Piper VITS ONNX** (*Paola* alta qualità e *Riccardo* leggero/veloce).
@@ -90,6 +108,8 @@ Contributions, bug reports, and feature suggestions are very welcome! Please rea
 
 ---
 
-## License
+## License & Legal
 
-Released under the [MIT License](LICENSE).
+- Released under the [MIT License](LICENSE).
+- Third-party libraries, fonts (SIL OFL 1.1), and voice model attributions are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+- **Trademarks**: *WhatsApp* is a registered trademark of Meta Platforms, Inc. *Android* is a trademark of Google LLC. Voce is an independent open-source project and is not affiliated with, endorsed by, or sponsored by Meta Platforms, Inc. or Google LLC.
