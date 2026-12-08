@@ -52,6 +52,13 @@ data class VersionEntry(
 object LocalVersionHistory {
     val entries: List<VersionEntry> = listOf(
         VersionEntry(
+            versionName = "1.0.1",
+            buildLabel = "Build #2",
+            dateLabel = "Aggiornamento lettura",
+            notes = "Lettura continua a tutto schermo frase per frase con scorrimento fluido, tap per pausa, posizionamento in pausa, slider velocità moderno in basso e rinomina completa del progetto in Voce.",
+            isRemote = false
+        ),
+        VersionEntry(
             versionName = "1.0.0",
             buildLabel = "Build #1",
             dateLabel = "Versione iniziale",

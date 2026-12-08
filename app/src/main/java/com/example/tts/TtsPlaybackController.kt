@@ -345,19 +345,32 @@ object TtsPlaybackController {
         if (segments.isEmpty()) return
         val clamped = index.coerceIn(0, segments.lastIndex)
         val shouldSpeak = _state.value.isPlaying || autoPlayIfPaused
+        seekToSegment(clamped, playImmediately = shouldSpeak)
+    }
+
+    fun seekToSegment(index: Int, playImmediately: Boolean) {
+        val segments = _state.value.segments
+        if (segments.isEmpty()) return
+        val clamped = index.coerceIn(0, segments.lastIndex)
+        if (!playImmediately && !_state.value.isPlaying && _state.value.currentIndex == clamped) {
+            return
+        }
 
         playbackGeneration++
         tts?.stop()
+        if (!playImmediately) {
+            abandonAudioFocus()
+        }
         _state.update {
             it.copy(
                 currentIndex = clamped,
                 activeWordStart = -1,
                 activeWordEnd = -1,
-                isPlaying = shouldSpeak,
-                isPaused = !shouldSpeak
+                isPlaying = playImmediately,
+                isPaused = !playImmediately
             )
         }
-        if (shouldSpeak) {
+        if (playImmediately) {
             speakCurrentSegment()
         } else {
             syncForegroundService()
@@ -368,18 +381,24 @@ object TtsPlaybackController {
         val current = _state.value
         if (current.segments.isEmpty()) return
         val next = (current.currentIndex + 1).coerceAtMost(current.segments.lastIndex)
-        jumpToSegment(next, autoPlayIfPaused = current.isPlaying)
+        seekToSegment(next, playImmediately = current.isPlaying)
     }
 
     fun previousSegment() {
         val current = _state.value
         if (current.segments.isEmpty()) return
         val prev = (current.currentIndex - 1).coerceAtLeast(0)
-        jumpToSegment(prev, autoPlayIfPaused = current.isPlaying)
+        seekToSegment(prev, playImmediately = current.isPlaying)
+    }
+
+    fun updateSpeechRatePreview(rate: Float) {
+        val clamped = rate.coerceIn(0.6f, 2.2f)
+        tts?.setSpeechRate(clamped)
+        _state.update { it.copy(speechRate = clamped) }
     }
 
     fun setSpeechRate(rate: Float) {
-        val clamped = rate.coerceIn(0.5f, 2.5f)
+        val clamped = rate.coerceIn(0.6f, 2.2f)
         tts?.setSpeechRate(clamped)
         _state.update { it.copy(speechRate = clamped) }
         if (_state.value.isPlaying) {

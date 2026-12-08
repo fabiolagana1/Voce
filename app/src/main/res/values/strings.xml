@@ -18,7 +18,9 @@
 
     <!-- Reader / Fullscreen TTS -->
     <string name="reader_title">Lettura</string>
-    <string name="reader_swipe_hint">Scorri su o giù per cambiare paragrafo</string>
+    <string name="reader_swipe_hint">Scorri in verticale per spostarti nel testo</string>
+    <string name="reader_tap_to_pause_hint">Tocca per pausa · Scorri per avanzare</string>
+    <string name="reader_paused_scroll_hint">In pausa · Scorri e tocca per ripartire</string>
     <string name="reader_background_active">Attivo in background</string>
     <string name="reader_prev_segment">Paragrafo precedente</string>
     <string name="reader_next_segment">Paragrafo successivo</string>

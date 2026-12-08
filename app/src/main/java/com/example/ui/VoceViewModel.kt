@@ -81,6 +81,12 @@ class VoceViewModel(application: Application) : AndroidViewModel(application) {
     fun previousSegment() = TtsPlaybackController.previousSegment()
     fun nextSegment() = TtsPlaybackController.nextSegment()
     fun jumpToSegment(index: Int) = TtsPlaybackController.jumpToSegment(index)
+    fun seekToSegment(index: Int, playImmediately: Boolean) =
+        TtsPlaybackController.seekToSegment(index, playImmediately)
+
+    fun previewSpeechRate(rate: Float) {
+        TtsPlaybackController.updateSpeechRatePreview(rate)
+    }
 
     fun setSpeechRate(rate: Float) {
         TtsPlaybackController.setSpeechRate(rate)

@@ -203,7 +203,7 @@ fun VersionsScreen(
                                 value = repoInput,
                                 onValueChange = { repoInput = it },
                                 label = { Text(stringResource(R.string.versions_github_repo_label)) },
-                                placeholder = { Text("es. fabio/voce-tts") },
+                                placeholder = { Text("es. utente/Voce") },
                                 singleLine = true,
                                 modifier = Modifier
                                     .fillMaxWidth()

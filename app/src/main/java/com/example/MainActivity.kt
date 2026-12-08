@@ -203,8 +203,9 @@ private fun VoceApp(
                 onTogglePlayPause = viewModel::togglePlayPause,
                 onPrevious = viewModel::previousSegment,
                 onNext = viewModel::nextSegment,
-                onJumpToSegment = viewModel::jumpToSegment,
-                onCycleSpeed = viewModel::setSpeechRate,
+                onSeekToSegment = viewModel::seekToSegment,
+                onPreviewSpeed = viewModel::previewSpeechRate,
+                onCommitSpeed = viewModel::setSpeechRate,
                 onChangeFontSize = viewModel::setReaderFontSize,
                 onOpenVoices = { showVoicesSheet = true }
             )
