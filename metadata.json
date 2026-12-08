@@ -1,0 +1,6 @@
+{
+  "name": "Voce",
+  "description": "Lettore Text-to-Speech scuro e minimale con swipe verticale, voci italiane open, ricezione testi condivisi, trascrizione vocali WhatsApp e build APK automatica su GitHub.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

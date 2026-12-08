@@ -1,0 +1,117 @@
+name: Build & Release Voce APK
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+    inputs:
+      version_suffix:
+        description: "Suffisso opzionale per la release (es. beta)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    name: Compila APK Voce
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Calcola versione numerica incrementale
+        id: version
+        run: |
+          source version.properties || true
+          MAJOR="${VERSION_MAJOR:-1}"
+          MINOR="${VERSION_MINOR:-0}"
+          BASE_CODE="${VERSION_CODE:-1}"
+          RUN_NUM="${{ github.run_number }}"
+          NEW_CODE=$((BASE_CODE + RUN_NUM))
+          NEW_NAME="${MAJOR}.${MINOR}.${RUN_NUM}"
+          if [ -n "${{ github.event.inputs.version_suffix }}" ]; then
+            NEW_NAME="${NEW_NAME}-${{ github.event.inputs.version_suffix }}"
+          fi
+          echo "version_code=${NEW_CODE}" >> "$GITHUB_OUTPUT"
+          echo "version_name=${NEW_NAME}" >> "$GITHUB_OUTPUT"
+          echo "Building Voce v${NEW_NAME} (versionCode=${NEW_CODE})"
+
+      - name: Prepara firma coerente per aggiornamento APK senza disinstallare
+        id: signing
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          DEBUG_KEYSTORE_BASE64: ${{ secrets.DEBUG_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ] && [ -n "${{ secrets.STORE_PASSWORD }}" ] && [ -n "${{ secrets.KEY_PASSWORD }}" ]; then
+            echo "$KEYSTORE_BASE64" | base64 --decode > my-upload-key.jks
+            echo "build_task=assembleRelease" >> "$GITHUB_OUTPUT"
+            echo "apk_glob=app/build/outputs/apk/release/*.apk" >> "$GITHUB_OUTPUT"
+            echo "signed_mode=release" >> "$GITHUB_OUTPUT"
+          else
+            if [ -n "$DEBUG_KEYSTORE_BASE64" ]; then
+              echo "$DEBUG_KEYSTORE_BASE64" | base64 --decode > debug.keystore
+            elif [ ! -f debug.keystore ]; then
+              keytool -genkey -v -keystore debug.keystore \
+                -storepass android -alias androiddebugkey -keypass android \
+                -keyalg RSA -keysize 2048 -validity 10000 \
+                -dname "CN=Voce Debug,O=Voce,C=IT"
+            fi
+            echo "build_task=assembleDebug" >> "$GITHUB_OUTPUT"
+            echo "apk_glob=app/build/outputs/apk/debug/*.apk" >> "$GITHUB_OUTPUT"
+            echo "signed_mode=debug" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Compila APK Android
+        env:
+          KEYSTORE_PATH: ${{ github.workspace }}/my-upload-key.jks
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          ./gradlew ${{ steps.signing.outputs.build_task }} \
+            -PappVersionCode=${{ steps.version.outputs.version_code }} \
+            -PappVersionName=${{ steps.version.outputs.version_name }} \
+            --no-daemon
+
+      - name: Rinomina APK con versione numerica
+        id: package
+        run: |
+          APK_FILE=$(ls ${{ steps.signing.outputs.apk_glob }} | head -n 1)
+          FINAL_NAME="Voce-v${{ steps.version.outputs.version_name }}-build${{ steps.version.outputs.version_code }}.apk"
+          cp "$APK_FILE" "$FINAL_NAME"
+          echo "apk_path=$FINAL_NAME" >> "$GITHUB_OUTPUT"
+
+      - name: Upload APK come Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Voce-v${{ steps.version.outputs.version_name }}
+          path: ${{ steps.package.outputs.apk_path }}
+
+      - name: Pubblica GitHub Release con APK scaricabile dall'app
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.version.outputs.version_name }}
+          name: Voce v${{ steps.version.outputs.version_name }} (Build #${{ steps.version.outputs.version_code }})
+          body: |
+            Compilazione automatica su push/sync GitHub.
+            - **Versione**: `v${{ steps.version.outputs.version_name }}`
+            - **Build numerica**: `#${{ steps.version.outputs.version_code }}`
+            - **Modalità firma**: `${{ steps.signing.outputs.signed_mode }}`
+            - **Aggiornamento diretto**: installa sopra la versione precedente senza disinstallare (richiede la stessa chiave configurata nei GitHub Secrets `KEYSTORE_BASE64` o `DEBUG_KEYSTORE_BASE64`).
+          files: ${{ steps.package.outputs.apk_path }}

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Voce</string>
+
+    <!-- Home / Input -->
+    <string name="home_subtitle">Lettura vocale essenziale</string>
+    <string name="home_input_placeholder">Scrivi o incolla qui il testo da ascoltare…</string>
+    <string name="action_paste">Incolla</string>
+    <string name="action_start">Avvia</string>
+    <string name="action_clear">Svuota</string>
+    <string name="clipboard_empty">Appunti vuoti</string>
+    <string name="pasted_confirmation">Testo incollato</string>
+    <string name="text_required_hint">Inserisci o incolla un testo per avviare</string>
+    <string name="nav_voices">Voci italiane</string>
+    <string name="nav_stt">Vocali</string>
+    <string name="nav_versions">Versioni</string>
+    <string name="resume_active_reading">Riprendi lettura in corso</string>
+
+    <!-- Reader / Fullscreen TTS -->
+    <string name="reader_title">Lettura</string>
+    <string name="reader_swipe_hint">Scorri su o giù per cambiare paragrafo</string>
+    <string name="reader_background_active">Attivo in background</string>
+    <string name="reader_prev_segment">Paragrafo precedente</string>
+    <string name="reader_next_segment">Paragrafo successivo</string>
+    <string name="reader_play">Riproduci</string>
+    <string name="reader_pause">Pausa</string>
+    <string name="reader_stop">Interrompi</string>
+    <string name="reader_back">Torna indietro</string>
+    <string name="reader_speed">Velocità</string>
+    <string name="reader_font_smaller">Riduci testo</string>
+    <string name="reader_font_larger">Ingrandisci testo</string>
+    <string name="reader_share_text">Condividi testo</string>
+
+    <!-- Foreground Service Notification -->
+    <string name="notification_channel_name">Riproduzione vocale</string>
+    <string name="notification_channel_desc">Controlli per la lettura in background di Voce</string>
+    <string name="notification_playing">Lettura in corso</string>
+    <string name="notification_paused">Lettura in pausa</string>
+
+    <!-- Italian Voices & Open Models -->
+    <string name="voices_sheet_title">Voci Italiane</string>
+    <string name="voices_tab_installed">Sul dispositivo</string>
+    <string name="voices_tab_open_models">Modelli Open</string>
+    <string name="voices_engine_label">Motore TTS attivo</string>
+    <string name="voices_no_italian_found">Nessuna voce italiana trovata nel motore corrente. Tocca sotto per scaricare i dati vocali italiani.</string>
+    <string name="voices_install_system_data">Scarica voci IT di sistema</string>
+    <string name="voices_open_system_settings">Impostazioni TTS Android</string>
+    <string name="voices_preview_sample">Ciao, questa è una prova della voce italiana selezionata in Voce.</string>
+    <string name="voices_test_button">Prova</string>
+    <string name="voices_open_catalog_subtitle">Modelli neurali gratuiti e open-source in italiano (Piper VITS / Sherpa-ONNX)</string>
+    <string name="voices_download">Scarica</string>
+    <string name="voices_downloading">Download…</string>
+    <string name="voices_downloaded">Scaricato</string>
+    <string name="voices_export_model">Esporta</string>
+    <string name="voices_delete_model">Elimina</string>
+    <string name="voices_open_sherpa_engine">Ottieni motore open SherpaTTS</string>
+
+    <!-- Isolated STT Module -->
+    <string name="stt_title">Trascrivi Vocali</string>
+    <string name="stt_badge_optional">Modulo separato</string>
+    <string name="stt_subtitle">Ricevi vocali da WhatsApp tramite Condividi oppure seleziona un file audio .opus / .ogg / .m4a</string>
+    <string name="stt_pick_audio">Scegli vocale</string>
+    <string name="stt_transcribe_audio">Trascrivi audio</string>
+    <string name="stt_live_mic">Dettatura microfono</string>
+    <string name="stt_stop_mic">Ferma microfono</string>
+    <string name="stt_copy_transcript">Copia</string>
+    <string name="stt_send_to_reader">Leggi in Voce</string>
+    <string name="stt_play_audio">Ascolta vocale</string>
+    <string name="stt_pause_audio">Pausa audio</string>
+    <string name="stt_mic_permission_needed">Serve il permesso microfono per la dettatura vocale.</string>
+    <string name="stt_api33_fallback_hint">Su questo dispositivo la trascrizione diretta da file richiede Android 13+ con riconoscimento vocale offline. Puoi ascoltare il vocale o usare la dettatura.</string>
+
+    <!-- Versions & GitHub Updates -->
+    <string name="versions_title">Versioni &amp; Aggiornamenti</string>
+    <string name="versions_installed_label">Versione installata</string>
+    <string name="versions_github_repo_label">Repository GitHub (es. utente/voce-app)</string>
+    <string name="versions_check_updates">Controlla su GitHub</string>
+    <string name="versions_download_apk">Scarica APK aggiornato</string>
+    <string name="versions_open_releases">Apri GitHub Releases</string>
+    <string name="versions_history_title">Storico versioni numeriche</string>
+    <string name="versions_upgrade_info_title">Aggiornamento diretto senza disinstallare</string>
+    <string name="versions_upgrade_info_body">Le nuove build compilate su GitHub mantengono lo stesso ID pacchetto e una firma coerente, con codice versione incrementale: installando il nuovo APK sovrascrivi l\'app preservando le impostazioni.</string>
+</resources>
