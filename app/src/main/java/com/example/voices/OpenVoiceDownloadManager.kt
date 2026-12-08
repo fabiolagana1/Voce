@@ -73,6 +73,32 @@ object ItalianOpenVoiceCatalog {
             configJsonUrl = "https://huggingface.co/rhasspy/piper-voices/resolve/main/it/it_IT/riccardo/x_low/it_IT-riccardo-x_low.onnx.json",
             fileName = "it_IT-riccardo-x_low.onnx"
         ),
+        OpenItalianVoiceModel(
+            id = "piper_en_amy_medium",
+            name = "Amy (EN)",
+            speakerLabel = "Female · en_US · Piper VITS",
+            qualityBadge = "High Quality",
+            sizeLabel = "~63 MB",
+            license = "Open (MIT / CC0)",
+            description = "Natural, clear US English neural voice for articles and long-form reading.",
+            isRecommended = true,
+            onnxUrl = "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/amy/medium/en_US-amy-medium.onnx",
+            configJsonUrl = "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/amy/medium/en_US-amy-medium.onnx.json",
+            fileName = "en_US-amy-medium.onnx"
+        ),
+        OpenItalianVoiceModel(
+            id = "piper_en_lessac_medium",
+            name = "Lessac (EN)",
+            speakerLabel = "Female · en_US · Piper VITS",
+            qualityBadge = "Balanced",
+            sizeLabel = "~63 MB",
+            license = "Open (MIT / CC0)",
+            description = "Expressive US English open neural voice well suited for everyday listening.",
+            isRecommended = false,
+            onnxUrl = "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/lessac/medium/en_US-lessac-medium.onnx",
+            configJsonUrl = "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/lessac/medium/en_US-lessac-medium.onnx.json",
+            fileName = "en_US-lessac-medium.onnx"
+        ),
     )
 }
 

@@ -42,7 +42,7 @@ Most open-source Android Text-to-Speech apps online are either **outdated, aband
 - **Background Playback**: Keep listening with the screen off via a dedicated Android foreground playback service and notification controls.
 - **Share from Any App**: Share text directly from your browser, notes, or messaging apps straight into Voce.
 - **On-Device WhatsApp Voice Note Transcription**: Forward or share `.opus`, `.ogg`, or `.m4a` voice notes to transcribe them locally using Android's `MediaExtractor` + `MediaCodec` + `SpeechRecognizer` (`EXTRA_AUDIO_SOURCE` on Android 13+) — **no cloud APIs, no data leaves your device**.
-- **Open Neural Italian Voices**: Built-in catalog and downloader for open-source **Piper VITS ONNX** neural voices (*Paola* & *Riccardo*, MIT/CC0) hosted on Hugging Face, compatible with open Android TTS engines (e.g., SherpaTTS / Piper).
+- **Open Neural Voices (IT & EN)**: Built-in catalog and downloader for open-source **Piper VITS ONNX** neural voices — Italian (*Paola*, *Riccardo*) and US English (*Amy*, *Lessac*, MIT/CC0) hosted on Hugging Face, compatible with open Android TTS engines (e.g., SherpaTTS / Piper).
 - **In-App GitHub Auto-Updater**: Check and install new APK releases directly from GitHub without needing the Play Store.
 
 ---

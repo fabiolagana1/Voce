@@ -18,7 +18,7 @@ The following fonts are bundled in `app/src/main/res/font/` under the **SIL Open
 
 Voce provides a built-in downloader for open-source neural TTS models hosted on Hugging Face by the **Rhasspy / Piper** project:
 
-- **Piper Voices (VITS ONNX)** — `it_IT-paola-medium` and `it_IT-riccardo-x_low`
+- **Piper Voices (VITS ONNX)** — `it_IT-paola-medium`, `it_IT-riccardo-x_low`, `en_US-amy-medium`, and `en_US-lessac-medium`
   - Source: https://huggingface.co/rhasspy/piper-voices
   - License: MIT / CC0 (as published by the respective dataset/model authors)
 - **Sherpa-ONNX** (optional external TTS engine link) — Apache License 2.0 (https://github.com/k2-fsa/sherpa-onnx)
